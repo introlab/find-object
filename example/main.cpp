@@ -77,7 +77,9 @@ void showUsage()
 {
 	printf("\n");
 	printf("Usage :\n");
-	printf("  ./example object.png scene.png\n");
+	printf("  ./find_object-example object.png scene.png\n");
+	printf("Example with the sample images copied in the build's bin directory:\n");
+	printf("  ./find_object-example box.png box_in_scene.png\n");
 	exit(1);
 }
 

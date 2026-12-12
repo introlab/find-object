@@ -21,33 +21,31 @@
 ## Standalone
 Find-Object project, visit the [home page](http://introlab.github.io/find-object/) for more information.
 
-## ROS1
-
 ### Install
 
-Binaries:
-```bash
-sudo apt-get install ros-$ROS_DISTRO-find-object-2d
-```
-
-Source:
-
- * To include `xfeatures2d` and/or `nonfree` modules of OpenCV, to avoid conflicts with `cv_bridge`, build same OpenCV version that is used by `cv_bridge`. Install it in `/usr/local` (default).
+Source (Ubuntu):
 
 ```bash
-cd ~/catkin_ws
-git clone https://github.com/introlab/find-object.git src/find_object_2d
-catkin_make
+sudo apt-get install cmake libopencv-dev qtbase5-dev zlib1g-dev
+git clone https://github.com/introlab/find-object.git
+cmake -S find-object -B find-object/build
+cmake --build find-object/build -j4
+sudo cmake --install find-object/build  # optional
 ```
+
+Options:
+ * `-DWITH_TORCH=ON -DTorch_DIR=...`: enable SuperPoint features (requires LibTorch).
+ * `-DFIND_OBJECT_QT_VERSION=5`: force a Qt version (`AUTO`, `4`, `5` or `6`).
+ * `-DBUILD_TESTING=ON`: build the detection tests (run with `ctest` in the build directory).
 
 ### Run
+Binaries are generated in `bin` of the build directory, with the sample images copied there:
 ```bash
-roscore
-# Launch your preferred usb camera driver
-rosrun uvc_camera uvc_camera_node
-rosrun find_object_2d find_object_2d image:=image_raw
+cd find-object/build/bin
+./find_object
+# Minimal library example detecting an object in a scene:
+./find_object-example box.png box_in_scene.png
 ```
-See [find_object_2d](http://wiki.ros.org/find_object_2d) for more information.
 
 ## ROS2
 
@@ -55,7 +53,7 @@ See [find_object_2d](http://wiki.ros.org/find_object_2d) for more information.
 
 Binaries:
 ```bash
-To come...
+sudo apt-get install ros-$ROS_DISTRO-find-object-2d
 ```
 
 Source:
@@ -93,3 +91,31 @@ ros2 launch find_object_2d find_object_3d.launch.py \
 ros2 run find_object_2d tf_example
 ```
 See [find_object_2d](http://wiki.ros.org/find_object_2d) for more information (same parameters/topics are used between ROS1 and ROS2 versions).
+
+## ROS1
+
+### Install
+
+Binaries:
+```bash
+sudo apt-get install ros-$ROS_DISTRO-find-object-2d
+```
+
+Source:
+
+ * To include `xfeatures2d` and/or `nonfree` modules of OpenCV, to avoid conflicts with `cv_bridge`, build same OpenCV version that is used by `cv_bridge`. Install it in `/usr/local` (default).
+
+```bash
+cd ~/catkin_ws
+git clone https://github.com/introlab/find-object.git src/find_object_2d
+catkin_make
+```
+
+### Run
+```bash
+roscore
+# Launch your preferred usb camera driver
+rosrun uvc_camera uvc_camera_node
+rosrun find_object_2d find_object_2d image:=image_raw
+```
+See [find_object_2d](http://wiki.ros.org/find_object_2d) for more information.

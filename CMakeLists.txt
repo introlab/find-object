@@ -10,11 +10,8 @@ ELSE()
   # Detect if it is called by colcon (ros2)
   IF(DEFINED AMENT_PREFIX_PATH) # buildfarm
     SET(COLCON_BUILD TRUE)
-  ELSE() # colcon local build in ros2_ws
-    string(FIND ${CMAKE_BINARY_DIR} ${CMAKE_SOURCE_DIR} POS)
-    IF(${POS} EQUAL -1)
-      SET(COLCON_BUILD TRUE)
-    ENDIF()
+  ELSEIF(DEFINED ENV{COLCON}) # colcon local build in ros2_ws (colcon sets COLCON=1)
+    SET(COLCON_BUILD TRUE)
   ENDIF()
 ENDIF()
 
@@ -156,7 +153,11 @@ ELSEIF(OpenCV_VERSION VERSION_GREATER "3.4.2")
   ENDIF(${matchres} EQUAL -1)
 ENDIF()
 
-CONFIGURE_FILE(Version.h.in ${PROJECT_SOURCE_DIR}/include/${PROJECT_PREFIX}/Version.h)
+# Generated in the build directory so that the source tree can be read-only
+# and several build directories can share the same checkout.
+CONFIGURE_FILE(Version.h.in ${PROJECT_BINARY_DIR}/include/${PROJECT_PREFIX}/Version.h)
+# BEFORE: take precedence over a stale Version.h left in the source tree by older versions
+INCLUDE_DIRECTORIES(BEFORE ${PROJECT_BINARY_DIR}/include)
 
 IF(NOT ROS_BUILD)
    #Standalone build
@@ -181,9 +182,20 @@ IF(NOT ROS_BUILD)
    OPTION( BUILD_SHARED_LIBS "Set to OFF to build static libraries" ON )
 
    ####### OUTPUT DIR #######
-   SET(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/bin)
-   SET(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/bin)
-   SET(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/lib)
+   SET(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/bin)
+   SET(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/bin)
+   SET(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/lib)
+
+   # Copy sample images next to the binaries (e.g., "./find_object-example box.png box_in_scene.png")
+   FILE(COPY
+      ${PROJECT_SOURCE_DIR}/data/box.png
+      ${PROJECT_SOURCE_DIR}/data/box_in_scene.png
+      ${PROJECT_SOURCE_DIR}/data/multi-scene.jpg
+      ${PROJECT_SOURCE_DIR}/data/multi-objs
+      DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
+      # Don't keep source permissions (the source tree may be read-only)
+      FILE_PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
+      DIRECTORY_PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
 
    ####### INSTALL DIR #######
    # Offer the user the choice of overriding the installation directories
@@ -248,7 +260,7 @@ IF(NOT ROS_BUILD)
    file(RELATIVE_PATH REL_LIB_DIR "${CMAKE_INSTALL_PREFIX}/${INSTALL_CMAKE_DIR}" "${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}")
       
    # ... for the build tree
-   set(CONF_INCLUDE_DIRS "${PROJECT_SOURCE_DIR}/include")
+   set(CONF_INCLUDE_DIRS "${PROJECT_BINARY_DIR}/include;${PROJECT_SOURCE_DIR}/include")
    set(CONF_LIB_DIR "${CMAKE_ARCHIVE_OUTPUT_DIRECTORY}")
    configure_file(FindObjectConfig.cmake.in
      "${PROJECT_BINARY_DIR}/FindObjectConfig.cmake" @ONLY)
@@ -284,11 +296,9 @@ IF(NOT ROS_BUILD)
    SET(CPACK_PACKAGE_CONTACT "matlabbe@gmail.com")
 
    set(CPACK_SOURCE_IGNORE_FILES 
-     "\\\\.svn/" 
+     "\\\\.git/"
      "${PROJECT_SOURCE_DIR}/build/[a-zA-Z0-9_]+" 
      "~$" 
-     "${PROJECT_SOURCE_DIR}/bin/.*${PROJECT_PREFIX}"
-     "${PROJECT_SOURCE_DIR}/bin/.*${PROJECT_NAME}"
      "\\\\.DS_Store"
    )
 
