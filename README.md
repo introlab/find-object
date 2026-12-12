@@ -21,6 +21,32 @@
 ## Standalone
 Find-Object project, visit the [home page](http://introlab.github.io/find-object/) for more information.
 
+### Install
+
+Source (Ubuntu):
+
+```bash
+sudo apt-get install cmake libopencv-dev qtbase5-dev zlib1g-dev
+git clone https://github.com/introlab/find-object.git
+cmake -S find-object -B find-object/build
+cmake --build find-object/build -j4
+sudo cmake --install find-object/build  # optional
+```
+
+The build directory can be anywhere, and the source directory can be read-only. Options:
+ * `-DWITH_TORCH=ON -DTorch_DIR=...`: enable SuperPoint features (requires LibTorch).
+ * `-DFIND_OBJECT_QT_VERSION=5`: force a Qt version (`AUTO`, `4`, `5` or `6`).
+ * `-DBUILD_TESTING=ON`: build the detection tests (run with `ctest` in the build directory).
+
+### Run
+Binaries are generated in `bin` of the build directory, with the sample images copied there:
+```bash
+cd find-object/build/bin
+./find_object
+# Minimal library example detecting an object in a scene:
+./find_object-example box.png box_in_scene.png
+```
+
 ## ROS2
 
 ### Install
