@@ -21,41 +21,13 @@
 ## Standalone
 Find-Object project, visit the [home page](http://introlab.github.io/find-object/) for more information.
 
-## ROS1
-
-### Install
-
-Binaries:
-```bash
-sudo apt-get install ros-$ROS_DISTRO-find-object-2d
-```
-
-Source:
-
- * To include `xfeatures2d` and/or `nonfree` modules of OpenCV, to avoid conflicts with `cv_bridge`, build same OpenCV version that is used by `cv_bridge`. Install it in `/usr/local` (default).
-
-```bash
-cd ~/catkin_ws
-git clone https://github.com/introlab/find-object.git src/find_object_2d
-catkin_make
-```
-
-### Run
-```bash
-roscore
-# Launch your preferred usb camera driver
-rosrun uvc_camera uvc_camera_node
-rosrun find_object_2d find_object_2d image:=image_raw
-```
-See [find_object_2d](http://wiki.ros.org/find_object_2d) for more information.
-
 ## ROS2
 
 ### Install
 
 Binaries:
 ```bash
-To come...
+sudo apt-get install ros-$ROS_DISTRO-find-object-2d
 ```
 
 Source:
@@ -93,3 +65,31 @@ ros2 launch find_object_2d find_object_3d.launch.py \
 ros2 run find_object_2d tf_example
 ```
 See [find_object_2d](http://wiki.ros.org/find_object_2d) for more information (same parameters/topics are used between ROS1 and ROS2 versions).
+
+## ROS1
+
+### Install
+
+Binaries:
+```bash
+sudo apt-get install ros-$ROS_DISTRO-find-object-2d
+```
+
+Source:
+
+ * To include `xfeatures2d` and/or `nonfree` modules of OpenCV, to avoid conflicts with `cv_bridge`, build same OpenCV version that is used by `cv_bridge`. Install it in `/usr/local` (default).
+
+```bash
+cd ~/catkin_ws
+git clone https://github.com/introlab/find-object.git src/find_object_2d
+catkin_make
+```
+
+### Run
+```bash
+roscore
+# Launch your preferred usb camera driver
+rosrun uvc_camera uvc_camera_node
+rosrun find_object_2d find_object_2d image:=image_raw
+```
+See [find_object_2d](http://wiki.ros.org/find_object_2d) for more information.

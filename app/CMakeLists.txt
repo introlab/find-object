@@ -172,7 +172,7 @@ IF((APPLE AND BUILD_AS_BUNDLE) OR WIN32)
     " COMPONENT runtime)
 
   # directories to look for dependencies
-  SET(DIRS ${QT_LIBRARY_DIRS} ${PROJECT_SOURCE_DIR}/bin)
+  SET(DIRS ${QT_LIBRARY_DIRS} ${CMAKE_RUNTIME_OUTPUT_DIRECTORY})
   IF(APPLE)
     SET(DIRS ${DIRS} /usr/local /usr/local/lib /opt/homebrew /opt/homebrew/lib /opt/homebrew/lib/gcc/current)
   ENDIF(APPLE)
