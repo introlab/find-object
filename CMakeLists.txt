@@ -188,11 +188,14 @@ IF(NOT ROS_BUILD)
 
    # Copy sample images next to the binaries (e.g., "./find_object-example box.png box_in_scene.png")
    FILE(COPY
-      ${PROJECT_SOURCE_DIR}/bin/box.png
-      ${PROJECT_SOURCE_DIR}/bin/box_in_scene.png
-      ${PROJECT_SOURCE_DIR}/bin/multi-scene.jpg
-      ${PROJECT_SOURCE_DIR}/bin/multi-objs
-      DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY})
+      ${PROJECT_SOURCE_DIR}/data/box.png
+      ${PROJECT_SOURCE_DIR}/data/box_in_scene.png
+      ${PROJECT_SOURCE_DIR}/data/multi-scene.jpg
+      ${PROJECT_SOURCE_DIR}/data/multi-objs
+      DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
+      # Don't keep source permissions (the source tree may be read-only)
+      FILE_PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
+      DIRECTORY_PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
 
    ####### INSTALL DIR #######
    # Offer the user the choice of overriding the installation directories
@@ -296,8 +299,6 @@ IF(NOT ROS_BUILD)
      "\\\\.svn/" 
      "${PROJECT_SOURCE_DIR}/build/[a-zA-Z0-9_]+" 
      "~$" 
-     "${PROJECT_SOURCE_DIR}/bin/.*${PROJECT_PREFIX}"
-     "${PROJECT_SOURCE_DIR}/bin/.*${PROJECT_NAME}"
      "\\\\.DS_Store"
    )
 

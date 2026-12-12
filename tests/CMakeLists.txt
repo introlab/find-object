@@ -1,6 +1,6 @@
 
-# Detection tests: run the app in console mode on the sample images (bin/box.png
-# in bin/box_in_scene.png) with the features available in this build.
+# Detection tests: run the app in console mode on the sample images (data/box.png
+# in data/box_in_scene.png) with the features available in this build.
 #   detect_*: the combination must detect the object
 #   run_*:    the combination must not crash (it may not detect the object)
 #   nn_*:     nearest neighbor strategies must detect the object
@@ -69,8 +69,8 @@ FUNCTION(ADD_DETECTION_TEST NAME DETECTOR DESCRIPTOR MUST_DETECT)
    ENDIF()
    ADD_TEST(NAME ${NAME}
       COMMAND find_object_app --console
-         --object ${PROJECT_SOURCE_DIR}/bin/box.png
-         --scene ${PROJECT_SOURCE_DIR}/bin/box_in_scene.png
+         --object ${PROJECT_SOURCE_DIR}/data/box.png
+         --scene ${PROJECT_SOURCE_DIR}/data/box_in_scene.png
          --Feature2D/1Detector ${detector}
          --Feature2D/2Descriptor ${descriptor}
          ${extraArgs})
