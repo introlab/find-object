@@ -33,7 +33,7 @@ cmake --build find-object/build -j4
 sudo cmake --install find-object/build  # optional
 ```
 
-The build directory can be anywhere, and the source directory can be read-only. Options:
+Options:
  * `-DWITH_TORCH=ON -DTorch_DIR=...`: enable SuperPoint features (requires LibTorch).
  * `-DFIND_OBJECT_QT_VERSION=5`: force a Qt version (`AUTO`, `4`, `5` or `6`).
  * `-DBUILD_TESTING=ON`: build the detection tests (run with `ctest` in the build directory).
