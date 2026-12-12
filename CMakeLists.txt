@@ -296,6 +296,7 @@ IF(NOT ROS_BUILD)
    SET(CPACK_PACKAGE_CONTACT "matlabbe@gmail.com")
 
    set(CPACK_SOURCE_IGNORE_FILES 
+     "\\\\.git/"
      "${PROJECT_SOURCE_DIR}/build/[a-zA-Z0-9_]+" 
      "~$" 
      "\\\\.DS_Store"
